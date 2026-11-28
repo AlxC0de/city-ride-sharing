@@ -25,15 +25,15 @@ def user_menu(vehicles, current_user, all_orders):
     pass
 
 
-def top_up_balance(current_user):
-    pass
-
-
 def change_password(current_user):
     pass
 
 
 # Member 4
+def top_up_balance(current_user):
+    pass
+
+
 def show_my_orders(current_user):
     pass
 

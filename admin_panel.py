@@ -12,14 +12,6 @@ ADMIN_PASSWORD = "admin123"
 
 
 # Member 5
-def admin_login():
-    pass
-
-
-def admin_menu(vehicles, users, all_orders):
-    pass
-
-
 def view_all_vehicles(vehicles):
     pass
 
@@ -40,7 +32,15 @@ def recharge_vehicles(vehicles):
     pass
 
 
-# Member 6
+# Member 7
+def admin_login():
+    pass
+
+
+def admin_menu(vehicles, users, all_orders):
+    pass
+
+
 def manage_users(users):
     pass
 
