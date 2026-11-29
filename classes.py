@@ -119,20 +119,54 @@ class User:
 
 # Member 2
 def validate_int(message, min_val=None, max_val=None):
-    pass
+    while True:
+        try:
+            value = int(input(message))
+        except ValueError:
+            print("That is not a number")
+            continue
+
+        if min_val is not None and value < min_val:
+            print(f"Minimum value is: {min_val}")
+            continue
+        elif max_val is not None and value > max_val:
+            print(f"Maximum value is: {max_val}")
+            continue
+
+        return value
+
 
 
 def validate_float(message, min_val=None, max_val=None):
-    pass
+    while True:
+        try:
+            value = float(input(message))
+        except ValueError:
+            print("That is not a number")
+            continue
+
+        if min_val is not None and value < min_val:
+            print(f"Minimum value is: {min_val}")
+            continue
+        elif max_val is not None and value > max_val:
+            print(f"Maximum value is: {max_val}")
+            continue
+
+        return value
 
 
 def find_vehicle_by_id(vehicles, vehicle_id):
-    pass
+    for vehicle in vehicles:
+        if vehicle.vehicle_id == vehicle_id:
+            return vehicle
+    return None
 
 
 def find_user(users, username_input):
-    pass
-
+    for user in users:
+        if user.username.lower() == username_input.lower():
+            return user
+    return None
 
 def generate_order_id(all_orders):
-    pass
+    return f"#ORD-{1001 + len(all_orders)}"
