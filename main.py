@@ -5,15 +5,58 @@ from user_panel import create_account, sign_in, user_menu
 
 # Member 2
 def print_welcome_banner():
-    pass
+    print("=" * 41)
+    print("   WELCOME TO CITY RIDE SHARING SYSTEM   ")
+    print("=" * 41)
+    print("          Your ride. Your city.          ")
+    print()
+    print("Admin Auth: 'admin' (pass: admin123)")
 
 
 def print_auth_menu():
-    pass
+    print("[1] Sign In (User Account)")
+    print("[2] Create Account (New User - Get $5.00 Welcome Bonus!)")
+    print("[3] Admin Panel Login (System Administrator)")
+    print("[0] Exit Application")
 
 
 def main():
-    pass
+    users = []
+    all_orders = []
+    vehicles = [
+        Scooter(101, "Xiaomi Mi Pro 2", 0.15, 85, 25) ,
+        Scooter(102, "Ninebot KickScooter Max", 0.18, 92, 30),
+        Scooter(103, "Dualtron Mini Special", 0.25, 12, 40),
+        Scooter(104, "Segway Air T15", 0.14, 65, 20),
+        Car(201, "Chevrolet Spark EV", 0.40, 78, 4),
+        Car(202, "BYD Dolphin", 0.55, 95, 5),
+        Car(203, "Tesla Model 3 Long Range", 0.85, 100, 5),
+        Car(204, "Nissan Leaf", 0.45, 10, 5)
+        ]
+    print_welcome_banner()
 
+    while True:
+        print_auth_menu()
+        choice = validate_int("Select an option > ", 0, 3)
+        if choice == 1:
+            current_user = sign_in(users)
+            if current_user is not None:
+                action = user_menu(vehicles, current_user, all_orders)
 
-main()
+                if action == "exit":
+                    print("Thank you for using City Ride Sharing!")
+                    break
+
+        elif choice == 2:
+            create_account(users)
+
+        elif choice == 3:
+            if admin_login():
+                admin_menu(vehicles, users, all_orders)
+
+        elif choice == 0:
+            print("Thank you for using City Ride Sharing!")
+            break
+
+if __name__ == "__main__":
+    main()
