@@ -13,11 +13,62 @@ ADMIN_PASSWORD = "admin123"
 
 # Member 5
 def view_all_vehicles(vehicles):
-    pass
+    print("\n--- ALL WEHICLES IN FLEET ---")
+    if not vehicles:
+        print(" No vehicles in the system.")
+        return
+
+    print(f"{'ID':<6} | {'Category':<10} | {'Model':<24} | {'Battery':<8} | {'Rate/Min':<10} | {'Extra Spec':<12} | {'Status'}")
+    print("-" * 92)
+
+    for v in vehicles:
+        if isinstance(v, Scooter):
+            category = "Scooter"
+            spec = f"{v.max_speed} km/h"
+        else:
+            category = "Car"
+            spec = f"{v.seats} seats"
+
+        print(f"{v.vehicle_id:<6} | {category:<10} | {v.model:<24} | {v.battery:>6.0f}% | ${v.rate_per_min:<9.2f} | {spec:<12} | {v.get_status()}")
+    print("-" * 92)
 
 
 def add_new_vehicle(vehicles):
-    pass
+    print("\n--- ADD NEW VEHICLES ---")
+    print("[1] Add Scooter")
+    print("[2] Add Car")
+    print("[0] Cancel")
+
+    choice = validate_int("Select vehicles type > ", 0, 2)
+    if choice == 0:
+        return
+
+    while True:
+        vehicle_id = validate_int("Enter new unique Vehicle ID > ", 1)
+        if find_vehicle_by_id(vehicles, vehicle_id) is not None:
+            print("  [!] Thid Vehicle ID already exists. Try another one.")
+        else:
+            break
+
+    while True:
+        model = input("Enter vehicle model name > ").strip()
+        if model == "":
+            print("  [!] Model name cannot be empty.")
+        else:
+            break
+
+    rate = validate_float("Enter rate per minute ($0.05 - $10.00) > ", 0.05, 10.0)
+    battery = validate_int("Enter initial battery level (1 - 100%) > ", 1, 100)
+
+    if choice == 1:
+        max_speed = validate_int("Enter max speed (10 - 80 km/h) > ", 10, 80)
+        new_v = Scooter(vehicle_id, model, rate, battery, max_speed)
+    else:
+        seats = validate_int("Enter number of seats (2 - 8) > ", 2, 8)
+        new_v = Car(vehicle_id, model, rate, battery, seats)
+
+    vehicles.append(new_v)
+    print(f"  [SUCCESS] {model} (ID: {vehicle_id}) has been added to the fleet!")
 
 
 def update_vehicle_rate(vehicles):
