@@ -21,15 +21,87 @@ def add_new_vehicle(vehicles):
 
 
 def update_vehicle_rate(vehicles):
-    pass
+    print("\n--- UPDATE VEHICLE RATE ---")
+    view_all_vehicles(vehicles)
+    if not vehicles:
+        return
+
+    vehicle_id = validate_int("Enter Vehicle ID to update rate (or 0 to cancel) > ", 0)
+    if vehicle_id == 0:
+        return
+
+    vehicle = find_vehicle_by_id(vehicles, vehicle_id)
+    if vehicle is None:
+        print("  [!] Vehicle not found.")
+        return
+
+    print(f"Current rate for {vehicle.model}: ${vehicle.rate_per_min:.2f}/min")
+    new_rate = validate_float("Enter new rate per minute ($0.05 - $10.00) > ", 0.05, 10.0)
+    vehicle.rate_per_min = new_rate
+    print(f"  [SUCCESS] Rate updated to ${new_rate:.2f}/min.")
 
 
 def toggle_maintenance_or_delete(vehicles):
-    pass
+    print("\n--- MAINTENANCE / DELETE VEHICLE ---")
+    view_all_vehicles(vehicles)
+    if not vehicles:
+        return
+
+    vehicle_id = validate_int("Enter Vehicle ID (or 0 to cancel) > ", 0)
+    if vehicle_id == 0:
+        return
+
+    vehicle = find_vehicle_by_id(vehicles, vehicle_id)
+    if vehicle is None:
+        print("  [!] Vehicle not found.")
+        return
+
+    print(f"Selected: {vehicle.model} (Current status: {vehicle.get_status()})")
+    print("[1] Toggle Maintenance Status (Available / In Maintenance)")
+    print("[2] Delete Vehicle from System")
+    print("[0] Cancel")
+
+    action = validate_int("Choose action > ", 0, 2)
+    if action == 0:
+        return
+    elif action == 1:
+        vehicle.is_available = not vehicle.is_available
+        print(f"  [SUCCESS] Status updated! New status: {vehicle.get_status()}")
+    elif action == 2:
+        confirm = input(f"Are you sure you want to delete {vehicle.model}? (y/n) > ").strip().lower()
+        if confirm == "y":
+            vehicles.remove(vehicle)
+            print(f"  [SUCCESS] {vehicle.model} has been deleted.")
+        else:
+            print("  Deletion cancelled.")
 
 
 def recharge_vehicles(vehicles):
-    pass
+    print("\n--- RECHARGE VEHICLES ---")
+    if not vehicles:
+        print("  No vehicles to recharge.")
+        return
+
+    print("[1] Recharge ALL vehicles to 100%")
+    print("[2] Recharge a single vehicle by ID")
+    print("[0] Cancel")
+
+    choice = validate_int("Select option > ", 0, 2)
+    if choice == 0:
+        return
+    elif choice == 1:
+        for v in vehicles:
+            v.battery = 100.0
+        print("  [SUCCESS] All vehicles have been recharged to 100%!")
+    elif choice == 2:
+        view_all_vehicles(vehicles)
+        vehicle_id = validate_int("Enter Vehicle ID to recharge > ", 1)
+        vehicle = find_vehicle_by_id(vehicles, vehicle_id)
+        if vehicle is None:
+            print("  [!] Vehicle not found.")
+            return
+        vehicle.battery = 100.0
+        print(f"  [SUCCESS] {vehicle.model} (ID: {vehicle_id}) is now at 100% battery!")
 
 
 # Member 7
