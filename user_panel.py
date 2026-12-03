@@ -31,23 +31,89 @@ def change_password(current_user):
 
 # Member 4
 def top_up_balance(current_user):
-    pass
+    print(f"Your balance: {current_user.balance:.2f}$")
+    amount = validate_float("Enter amount to add ($1.00 - $5000.00) > ", 1.0, 5000.0)
+    current_user.add_balance(amount)
+    print(f"You successfully topped up! Your new balance: {current_user.balance:.2f}$")
+    
+
 
 
 def show_my_orders(current_user):
-    pass
+    if not current_user.orders:
+        print("  You have no completed rides yet.")
+        return
+
+    print(f"\n{'Order ID':<10} | {'Date & Time':<19} | {'Type':<9} | {'Model':<18} | {'Time':<8} | {'Cost':<8}")
+    print("-" * 82)
+
+    total_minutes = 0
+    total_spent = 0.0
+
+    for order in current_user.orders:
+        print(
+            f"{order['order_id']:<10} | "
+            f"{order['timestamp']:<19} | "
+            f"{order['category']:<9} | "
+            f"{order['model']:<18} | "
+            f"{order['minutes']:<4} min | "
+            f"${order['cost']:<7.2f}"
+        )
+        total_minutes += order["minutes"]
+        total_spent += order["cost"]
+
+    print("-" * 82)
+    print(f"Total Rides: {len(current_user.orders)} | Total Ride Time: {total_minutes} min | Total Spent: ${total_spent:.2f}")
 
 
 def show_scooters_catalog(vehicles):
-    pass
+    print("\n--- ELECTRIC SCOOTERS (Unlock Fee: $1.00 | Battery Drain: 1.5%/min) ---")
+    print(f"{'ID':<8} | {'Model':<18} | {'Battery':<8} | {'Rate/Min':<9} | {'Max Speed':<11} | {'Status':<12}")
+    print("-" * 78)
+
+    for v in vehicles:
+        if isinstance(v, Scooter):
+            print(
+                f"{v.vehicle_id:<8} | "
+                f"{v.model:<18} | "
+                f"{v.battery:<7.1f}% | "
+                f"${v.rate_per_min:<8.2f} | "
+                f"{f'{v.max_speed} km/h':<11} | "
+                f"{v.get_status():<12}"
+            )
 
 
 def show_cars_catalog(vehicles):
-    pass
+    print("\n--- ELECTRIC CARS (Insurance: $2.00 | 15% OFF for 30+ min | Drain: 0.8%/min) ---")
+    print(f"{'ID':<8} | {'Model':<18} | {'Battery':<8} | {'Rate/Min':<9} | {'Seats':<6} | {'Status':<12}")
+    print("-" * 73)
+
+    for v in vehicles:
+        if isinstance(v, Car):
+            print(
+                f"{v.vehicle_id:<8} | "
+                f"{v.model:<18} | "
+                f"{v.battery:<7.1f}% | "
+                f"${v.rate_per_min:<8.2f} | "
+                f"{v.seats:<6} | "
+                f"{v.get_status():<12}"
+            )
 
 
 def print_receipt(order, battery_used, remaining_battery, updated_balance):
-    pass
+    print("\n" + "=" * 50)
+    print("              RIDE SUMMARY & RECEIPT              ")
+    print("=" * 50)
+    print(f"Order ID        : {order['order_id']}")
+    print(f"Date & Time     : {order['timestamp']}")
+    print(f"Customer        : {order['user']}")
+    print(f"Vehicle         : [{order['category']}] {order['model']} (ID: {order['vehicle_id']})")
+    print(f"Duration        : {order['minutes']} min")
+    print(f"Pricing Formula : {order['formula']}")
+    print(f"Total Paid      : ${order['cost']:.2f}")
+    print(f"Battery Used    : -{battery_used:.1f}% (Remaining charge: {remaining_battery:.1f}%)")
+    print(f"Updated Balance : ${updated_balance:.2f}")
+    print("=" * 50 + "\n")
 
 
 # Member 1
