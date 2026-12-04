@@ -171,16 +171,16 @@ def show_my_orders(current_user):
 
 def show_scooters_catalog(vehicles):
     print("\n--- ELECTRIC SCOOTERS (Unlock Fee: $1.00 | Battery Drain: 1.5%/min) ---")
-    print(f"{'ID':<8} | {'Model':<18} | {'Battery':<8} | {'Rate/Min':<9} | {'Max Speed':<11} | {'Status':<12}")
+    print(f"{'ID':<6} | {'Model':<24} | {'Battery':<8} | {'Rate/Min':<10} | {'Max Speed':<11} | {'Status':<12}")
     print("-" * 78)
 
     for v in vehicles:
         if isinstance(v, Scooter):
             print(
-                f"{v.vehicle_id:<8} | "
-                f"{v.model:<18} | "
-                f"{v.battery:<7.1f}% | "
-                f"${v.rate_per_min:<8.2f} | "
+                f"{v.vehicle_id:<6} | "
+                f"{v.model:<24} | "
+                f"{(str(v.battery) + '%'):<8} | "
+                f"${v.rate_per_min:<9} | "
                 f"{f'{v.max_speed} km/h':<11} | "
                 f"{v.get_status():<12}"
             )
@@ -188,17 +188,17 @@ def show_scooters_catalog(vehicles):
 
 def show_cars_catalog(vehicles):
     print("\n--- ELECTRIC CARS (Insurance: $2.00 | 15% OFF for 30+ min | Drain: 0.8%/min) ---")
-    print(f"{'ID':<8} | {'Model':<18} | {'Battery':<8} | {'Rate/Min':<9} | {'Seats':<6} | {'Status':<12}")
+    print(f"{'ID':<8} | {'Model':<24} | {'Battery':<8} | {'Rate/Min':<9} | {'Seats':<3} | {'Status':<12}")
     print("-" * 73)
 
     for v in vehicles:
         if isinstance(v, Car):
             print(
                 f"{v.vehicle_id:<8} | "
-                f"{v.model:<18} | "
-                f"{v.battery:<7.1f}% | "
-                f"${v.rate_per_min:<8.2f} | "
-                f"{v.seats:<6} | "
+                f"{v.model:<24} | "
+                f"{(str(v.battery) + '%'):<8} | "
+                f"${v.rate_per_min:<9} | "
+                f"{v.seats:<3} | "
                 f"{v.get_status():<12}"
             )
 
