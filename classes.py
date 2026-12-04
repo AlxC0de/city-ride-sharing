@@ -40,7 +40,7 @@ class Vehicle:
 
 class Scooter(Vehicle):
     UNLOCK_FEE = 1.00
-    DRAIN_PER_MIN = 1.5
+    DRAIN_PER_MIN = 0.3
 
     def __init__(
         self, vehicle_id, model, rate_per_min, battery, max_speed, is_available=True
@@ -62,7 +62,7 @@ class Car(Vehicle):
     INSURANCE_FEE = 2.00
     DISCOUNT_MINUTES = 30
     DISCOUNT_MULTIPLIER = 0.85
-    DRAIN_PER_MIN = 0.8
+    DRAIN_PER_MIN = 0.1
 
     def __init__(
         self, vehicle_id, model, rate_per_min, battery, seats, is_available=True
