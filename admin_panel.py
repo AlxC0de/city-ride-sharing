@@ -149,9 +149,9 @@ def admin_menu(vehicles, users, all_orders):
         print("[1] View All Vehicles")
         print("[2] Add New Vehicle")
         print("[3] Update Vehicle Rate")
-        print("[4] Toggle Maintenance / Delate ")
+        print("[4] Toggle Maintenance / Delete ")
         print("[5] Recharge Vehicles")
-        print("[6] Menage Users ")
+        print("[6] Manage Users ")
         print("[7] Global Orders Report")
         print("[8] Log Out")
         print("--------------------------------")
@@ -180,8 +180,80 @@ def admin_menu(vehicles, users, all_orders):
 
 
 def manage_users(users):
-    pass
+    if len(users) == 0:
+        print("No registered users yet.")
+        return
 
+    print("\n--- REGISTERED USERS ---")
+    print("Username | Password | Balance | Completed Rides")
+    for user in users:
+        print(f"{user.username} | {user.password} | ${user.balance:.2f} | {len(user.orders)}")
+
+    action = validate_int("Options: [1] Adjust/Gift User Balance | [2] Reset User Password | [0] Back >", 0 , 2)
+    if action == 0:
+        return
+
+    name = input("Enter target username: ")
+    target_user = find_user(users, name)
+
+    if target_user is None:
+        print("  [!] User not found.")
+        return
+    if action == 1:
+        delta = validate_float(f"Enter amount to add/deduct for '{target_user.username}' (e.g., 25 or -10 )> ")
+        if target_user.balance + delta < 0:
+            print("  [!] Error: Insufficient balance.")
+            return
+
+        old_bal = target_user.balance
+        target_user.add_balance(delta)
+        print(f" [SUCCESS] Balance updated : ${old_bal:.2f} -> ${target_user.balance:.2f}")
+
+    elif action == 2:
+        new_pass = input(f"Enter new password for '{target_user.username}'(min 4 characters): ")
+        if len(new_pass) < 4:
+            print("  [!] Error: Password too short.")   
+            return
+
+        target_user.change_password(new_pass)
+        print(f"  [SUCCESS] Password for '{target_user.username}' reset.")
 
 def show_global_orders_report(all_orders):
-    pass
+    if len(all_orders) == 0:
+        print("No rides have been completed yet.")
+        return
+
+    print("\n--- GLOBAL ORDERS REPORT ---")
+    print("Order ID | User | Date and Time | Type | Model | Time | Cost")
+    scooter_rev = 0.0
+    scooter_cnt = 0
+    car_rev = 0.0
+    car_cnt = 0
+
+    for order in all_orders:
+        print(
+            f"{order['order_id']} | {order['user']} | {order['timestamp']} "
+            f"{order['category']} | {order['model']} | {order['minutes']} min | ${order['cost']:.2f}"
+        )
+        if order["category"] == "Scooter":
+            scooter_rev = scooter_rev + order["cost"]
+            scooter_cnt = scooter_cnt + 1
+        elif order["category"] == "Car":
+            car_rev = car_rev + order["cost"]
+            car_cnt = car_cnt + 1
+
+    total_rev = scooter_rev + car_rev
+    total_cnt = scooter_cnt + car_cnt
+
+    print("--------------------------------")
+    print(f"Scooter Revenue: ${scooter_rev:.2f} {scooter_cnt} rides")
+    print(f"Car Revenue: ${car_rev:.2f} {car_cnt} rides")
+    print(f"Total Revenue: ${total_rev:.2f} {total_cnt} rides")
+# --- Notes / My part summary (Member 7) ---
+# 1. admin_login() - checks admin username and password before opening the panel.
+# 2. admin_menu() - counts total revenue, orders, users and available vehicles in real time,
+#    then runs the main admin loop for options 1 to 8.
+# 3. manage_users() - prints all registered users and lets admin add/deduct balance
+#    (without going below 0) or reset a user password.
+# 4. show_global_orders_report() - prints all completed rides and calculates separate
+#    revenue for scooters, cars, and the total sum.
