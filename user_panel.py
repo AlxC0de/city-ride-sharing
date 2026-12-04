@@ -34,7 +34,7 @@ def top_up_balance(current_user):
     print(f"Your balance: {current_user.balance:.2f}$")
     amount = validate_float("Enter amount to add ($1.00 - $5000.00) > ", 1.0, 5000.0)
     current_user.add_balance(amount)
-    print(f"You successfully topped up! Your new balance: {current_user.balance:.2f}$")
+    print(f"  [SUCCESS] You successfully topped up! Your new balance: {current_user.balance:.2f}$")
     
 
 
@@ -134,32 +134,38 @@ def process_rental(vehicles: list[Vehicle], current_user: User, all_orders: list
 
     vehicle: Vehicle = find_vehicle_by_id(vehicles, vehicle_id)
 
+    # Check 1: the vehicle exists and belongs to the requested category
     if vehicle is None or not isinstance(vehicle, vehicle_class):
-        print('This vehicle does not exist!')
+        print(f'  [ERROR] {vehicle_type} with this ID does not exist!')
         return
-    elif not vehicle.is_available():
-        print('This vehicle is not available!')
+
+     # Check 2: the vehicle is not under maintenance
+    elif not vehicle.is_available:
+        print('  [ERROR] This vehicle is under MAINTENANCE!')
         return
+
+    # Check 3: the battery is above the minimum level required to start a ride
     elif vehicle.battery < Vehicle.MIN_BATTERY_FOR_RIDE:
-        print(f"This vehicle does not have enough battery for ride!")
+        print(f"  [ERROR] This vehicle does not have enough battery for ride!")
         return
     
+    print(f"\n  Selected: {vehicle}")
+
+    # Check 4: ride duration cannot exceed what the battery allows.
     max_min = vehicle.max_possible_minutes()
-    minutes = validate_int(f"Enter ride duration in minutes (1 - {max_min}), or 0 to cancel) > ", 0, max_min)
+    minutes = validate_int(f"Enter ride duration in minutes (1 - {max_min}, or 0 to cancel) > ", 0, max_min)
 
     if minutes == 0: return
-    if minutes > max_min:
-        print(f"Maximum duration for this vehicle is {max_min}")
-        return
     
     cost = vehicle.calculate_cost(minutes) 
     formula = vehicle.get_pricing_formula(minutes)
 
+     # Check 5: the user has enough money
     if current_user.balance < cost:
-        print(f"You dont have enough money! You're short by {cost - current_user.balance}$")
+        print(f"  [ERROR] You dont have enough money! You're short by {(cost - current_user.balance):.2f}$")
         return
 
-    print(f"Estimated cost: {cost}$")
+    print(f"Estimated cost: {cost:.2f}$")
     confirm = input("Confirm ride and payment? (y/n)> ").lower()
     if confirm != 'y': return
 
@@ -181,7 +187,7 @@ def process_rental(vehicles: list[Vehicle], current_user: User, all_orders: list
 
     current_user.add_order(order)
     all_orders.append(order)
-    print(order, battery_used, vehicle.battery, current_user.balance)
+    print_receipt(order, battery_used, vehicle.battery, current_user.balance)
 
 
 

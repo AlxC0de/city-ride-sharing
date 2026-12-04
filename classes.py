@@ -127,10 +127,10 @@ def validate_int(message, min_val=None, max_val=None):
             continue
 
         if min_val is not None and value < min_val:
-            print(f"Minimum value is: {min_val}")
+            print(f"  [ERROR] Minimum value is: {min_val}")
             continue
         elif max_val is not None and value > max_val:
-            print(f"Maximum value is: {max_val}")
+            print(f"  [ERROR] Maximum value is: {max_val}")
             continue
 
         return value
@@ -146,10 +146,10 @@ def validate_float(message, min_val=None, max_val=None):
             continue
 
         if min_val is not None and value < min_val:
-            print(f"Minimum value is: {min_val}")
+            print(f"  [ERROR] Minimum value is: {min_val}")
             continue
         elif max_val is not None and value > max_val:
-            print(f"Maximum value is: {max_val}")
+            print(f"  [ERROR] Maximum value is: {max_val}")
             continue
 
         return value

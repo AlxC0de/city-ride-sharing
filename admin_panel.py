@@ -83,7 +83,7 @@ def update_vehicle_rate(vehicles):
 
     vehicle = find_vehicle_by_id(vehicles, vehicle_id)
     if vehicle is None:
-        print("  [!] Vehicle not found.")
+        print("  [ERROR] Vehicle not found.")
         return
 
     print(f"Current rate for {vehicle.model}: ${vehicle.rate_per_min:.2f}/min")
@@ -149,7 +149,7 @@ def recharge_vehicles(vehicles):
         vehicle_id = validate_int("Enter Vehicle ID to recharge > ", 1)
         vehicle = find_vehicle_by_id(vehicles, vehicle_id)
         if vehicle is None:
-            print("  [!] Vehicle not found.")
+            print("  [ERROR] Vehicle not found.")
             return
         vehicle.battery = 100.0
         print(f"  [SUCCESS] {vehicle.model} (ID: {vehicle_id}) is now at 100% battery!")
@@ -158,16 +158,16 @@ def recharge_vehicles(vehicles):
 # Member 7
 def admin_login():
     print("\n--- Admin Login ---")
-    username = input("Username(or 'b' to back): ")
+    username = input("Username (or 'b' to back): ")
     if username == "b" or username == "B":
         return False
 
     password = input("Password: ")
     if username == ADMIN_USERNAME and password == ADMIN_PASSWORD:
-        print("Access granted.")
+        print("  [SUCCESS] Access granted.")
         return True
     else:
-        print("Wrong username or password.")
+        print("  [ERROR] Wrong username or password.")
         return False
 
 
@@ -194,8 +194,8 @@ def admin_menu(vehicles, users, all_orders):
         print("\n===============================")
         print("        ADMIN PANEL        ")
         print("===========================")
-        print(f"Revenue: ${total_revenue:.2f} | Orders: {len(all_orders)} | Users : {len(users)}")
-        print(f"Fleet :{len(vehicles)} total ({scooters_count} scooters, {cars_count} cars) | Available : {available_count}")
+        print(f"Revenue: ${total_revenue:.2f} | Orders: {len(all_orders)} | Users: {len(users)}")
+        print(f"Fleet: {len(vehicles)} total ({scooters_count} scooters, {cars_count} cars) | Available: {available_count}")
         print("--------------------------------")
         print("[1] View All Vehicles")
         print("[2] Add New Vehicle")
@@ -207,7 +207,7 @@ def admin_menu(vehicles, users, all_orders):
         print("[8] Log Out")
         print("--------------------------------")
 
-        choice = validate_int("Choose option >", 1, 8 )
+        choice = validate_int("Choose option > ", 1, 8 )
 
         if choice == 1:
             view_all_vehicles(vehicles)
