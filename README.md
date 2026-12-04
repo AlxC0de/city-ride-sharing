@@ -1,4 +1,3 @@
-
 # City Ride Sharing
 
 **Your ride. Your city.**
@@ -11,7 +10,7 @@ The project aims to provide a convenient vehicle rental experience, including re
 
 The application demonstrates fundamental Python programming and Object-Oriented Programming (OOP) concepts.
 
-## Features (Implemented and Planned)
+## Features
 
 ### User Features
 
@@ -19,8 +18,7 @@ The application demonstrates fundamental Python programming and Object-Oriented 
 - $5.00 welcome bonus for new users
 - Electric scooter and car rental
 - Vehicle catalogs with pricing and availability
-- Account balance management
-- Balance top-up
+- Account balance management and simulated top-ups ($1.00–$5,000.00)
 - Rental history
 - Detailed rental receipts
 - Password management
@@ -34,8 +32,9 @@ The application demonstrates fundamental Python programming and Object-Oriented 
 - Manage vehicle maintenance status
 - Delete vehicles from the system
 - Recharge vehicle batteries
-- Manage registered users
-- View global orders and revenue reports
+- View registered users, adjust balances, and reset passwords
+- View global orders and revenue reports by vehicle category
+- Dashboard with fleet availability, user count, order count, and total revenue
 
 ## Project Structure
 
@@ -114,6 +113,31 @@ For car rentals lasting 30 minutes or more, a 15% discount is applied to the tot
 Discounted Cost = Total Cost × 0.85
 ```
 
+### Rental Workflow
+
+1. Sign in and select a vehicle category.
+2. Choose a vehicle by its ID.
+3. Enter a rental duration within the available battery capacity.
+4. Review the calculated cost and confirm the rental.
+5. The system deducts the cost from the user balance, updates the battery level, records the order, and displays a receipt.
+
+The system rejects unavailable vehicles, vehicles with less than 15% battery, and rentals with insufficient account balance. Battery consumption is measured in percentage points per minute.
+
+### Initial Fleet
+
+The application starts with four scooters and four cars. Administrators can modify the fleet and rental rates during the session.
+
+| ID | Model | Rate per Minute | Initial Battery |
+| --- | --- | --- | --- |
+| 101 | Xiaomi Mi Pro 2 | $0.15 | 85% |
+| 102 | Ninebot KickScooter Max | $0.18 | 92% |
+| 103 | Dualtron Mini Special | $0.25 | 12% |
+| 104 | Segway Air T15 | $0.14 | 65% |
+| 201 | Chevrolet Spark EV | $0.40 | 78% |
+| 202 | BYD Dolphin | $0.55 | 95% |
+| 203 | Tesla Model 3 Long Range | $0.85 | 100% |
+| 204 | Nissan Leaf | $0.45 | 10% |
+
 ## Programming Concepts
 
 The project demonstrates the following Python programming concepts:
@@ -183,6 +207,20 @@ Data is not permanently saved after the application is closed.
 [0] Exit Application
 ```
 
+### User Dashboard
+
+Simplified example:
+
+```text
+[1] Rent Electric Scooter
+[2] Rent Electric Car
+[3] My Orders
+[4] Top Up Balance
+[5] Change Password
+[6] Log Out
+[0] Exit Application
+```
+
 ### Administrator Menu
 
 Simplified example:
@@ -217,9 +255,9 @@ The `.gitignore` file prevents unnecessary local files from being included in th
 
 ## Development Status
 
-The project is currently under development.
+The core user and administrator features are implemented in the current version. The application supports the complete simulated rental workflow, from account creation to order reporting.
 
-User registration, authentication, account management, rental processing, and administrator reporting require further implementation, integration, or testing.
+The project is intended for educational demonstration, not production use. Data is stored only for the current session, passwords are stored in plain text, and administrator credentials are fixed demonstration values. Further validation and automated testing are recommended.
 
 The application is an educational simulation and does not use a database, real payment processing, or production-level authentication.
 
@@ -231,21 +269,21 @@ Possible future improvements include:
 - Secure password hashing
 - Graphical User Interface (GUI)
 - Improved authentication and security
-- Automated testing
+- Automated testing and stronger numeric input validation
 - Enhanced financial reports
 
 ## Team Members
 
-| Member | Contribution |
-| --- | --- |
-| Member 1 | Team leadership, OOP classes, and rental logic |
-| Member 2 | Main menu, input validation, and helper functions |
-| Member 3 | User authentication and account management |
-| Member 4 | Balance management, catalogs, order history, and receipts |
-| Member 5 | Vehicle fleet management |
-| Member 6 | README documentation, .gitignore, and presentation |
-| Member 7 | Administrator authentication, user management, and reports |
+| Member | Full Name | Student ID | Contribution |
+| --- | --- | --- | --- |
+| Member 1 | Surayegin Aleksandr | B0610017 | Team leadership, OOP classes, and rental logic |
+| Member 2 | Abbosov Izzat | B0610012 | Main menu, input validation, and helper functions |
+| Member 3 | Yusupov Mamur | B0610009 | User authentication and account management |
+| Member 4 | Toirov Asilbek | B0610020 | Balance management, catalogs, order history, and receipts |
+| Member 5 | Abidjanov Muhammad Ali | B0610059 | Vehicle fleet management |
+| Member 6 | O'lmasov Mirjalol | B0610050 | README documentation, .gitignore, and presentation |
+| Member 7 | Radjabov Mirfayzbek | B0610066 | Administrator authentication, user management, and reports |
 
 ## License
 
-See the [LICENSE](LICENSE) file for license information.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
