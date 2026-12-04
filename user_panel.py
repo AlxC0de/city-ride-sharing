@@ -14,19 +14,122 @@ from classes import (
 
 # Member 3
 def sign_in(users):
-    pass
+    print("\n--- SIGN IN ---")
+    name = input("Username (or 'b' to go back): ").strip()
+    if name.lower() == "b" or name == "":
+        return None
+
+    user = find_user(users, name)
+    if user is None:
+        print("  [!] User not found.")
+        return None
+
+    # user has 3 attempts to enter the right password
+    for attempt in range(3, 0, -1):
+        password = input("Password: ")
+        if user.check_password(password):
+            print(f"\n  Welcome back, {user.username}!")
+            print(f"  Your balance: ${user.balance:.2f}")
+            return user
+        else:
+            print(f"  [!] Wrong password. Attempts left: {attempt - 1}")
+
+    print("  [!] Too many wrong attempts. Returning to main menu.")
+    return None
 
 
 def create_account(users):
-    pass
+    print("\n--- CREATE NEW ACCOUNT ---")
+
+    # step 1 - choose username
+    while True:
+        username = input("Enter desired username (or 'b' to go back): ").strip()
+        if username.lower() == "b":
+            return None
+        if username == "":
+            print("  [!] Username cannot be empty.")
+            continue
+        if username.lower() == "admin" or find_user(users, username) is not None:
+            print("  [!] This username is already taken. Try another one.")
+            continue
+        break
+
+    # step 2 - choose password
+    while True:
+        password = input("Enter password (min 4 characters): ")
+        confirm = input("Confirm password: ")
+        if len(password) < 4:
+            print("  [!] Password is too short.")
+            continue
+        if password != confirm:
+            print("  [!] Passwords do not match.")
+            continue
+        break
+
+    new_user = User(username, password)
+    users.append(new_user)
+    print(f"  [SUCCESS] Account '{username}' created! You got ${new_user.balance:.2f} welcome bonus.")
+    return new_user
 
 
 def user_menu(vehicles, current_user, all_orders):
-    pass
+    while True:
+        print("\n" + "=" * 45)
+        print(f"  USER DASHBOARD: {current_user.username}")
+        print(f"  Balance: ${current_user.balance:.2f} | Rides: {len(current_user.orders)}")
+        print("=" * 45)
+        print("[1] Rent Electric Scooter")
+        print("[2] Rent Electric Car")
+        print("[3] My Orders")
+        print("[4] Top Up Balance")
+        print("[5] Change Password")
+        print("[6] Log Out")
+        print("[0] Exit Application")
+        print("-" * 45)
+
+        choice = validate_int("Select an option > ", 0, 6)
+
+        if choice == 1:
+            rent_scooter(vehicles, current_user, all_orders)
+        elif choice == 2:
+            rent_car(vehicles, current_user, all_orders)
+        elif choice == 3:
+            show_my_orders(current_user)
+        elif choice == 4:
+            top_up_balance(current_user)
+        elif choice == 5:
+            change_password(current_user)
+        elif choice == 6:
+            print(f"  Goodbye, {current_user.username}! You have been logged out.")
+            return "logout"
+        elif choice == 0:
+            return "exit"
 
 
 def change_password(current_user):
-    pass
+    print("\n--- CHANGE PASSWORD ---")
+    old_pass = input("Enter current password (or 'b' to cancel): ")
+    if old_pass.lower() == "b":
+        return
+
+    if not current_user.check_password(old_pass):
+        print("  [!] Wrong current password.")
+        return
+
+    while True:
+        new_pass = input("Enter new password (min 4 characters): ")
+        if len(new_pass) < 4:
+            print("  [!] Password is too short.")
+            continue
+
+        confirm = input("Confirm new password: ")
+        if confirm != new_pass:
+            print("  [!] Passwords do not match.")
+            continue
+        break
+
+    current_user.change_password(new_pass)
+    print("  [SUCCESS] Your password has been changed.")
 
 
 # Member 4
