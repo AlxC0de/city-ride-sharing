@@ -49,6 +49,7 @@ def main():
 
         elif choice == 2:
             create_account(users)
+            time.sleep(1)
 
         elif choice == 3:
             if admin_login():

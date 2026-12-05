@@ -9,6 +9,7 @@ from classes import (
     print_red,
     print_blue
 )
+import time
 
 ADMIN_USERNAME = "admin"
 ADMIN_PASSWORD = "admin123"
@@ -229,6 +230,7 @@ def admin_menu(vehicles, users, all_orders):
         elif choice == 8:
             print("Logged out. ")
             break
+        time.sleep(1)
 
 
 def manage_users(users):

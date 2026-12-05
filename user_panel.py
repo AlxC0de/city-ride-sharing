@@ -14,6 +14,7 @@ from classes import (
     print_green,
     print_blue
 )
+import time
 
 # Member 3
 def sign_in(users):
@@ -107,6 +108,7 @@ def user_menu(vehicles, current_user, all_orders):
             return "logout"
         elif choice == 0:
             return "exit"
+        time.sleep(1)
 
 def change_password(current_user):
     print_blue("\n--- CHANGE PASSWORD ---")
