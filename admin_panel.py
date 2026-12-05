@@ -5,6 +5,9 @@ from classes import (
     find_vehicle_by_id,
     validate_float,
     validate_int,
+    print_green,
+    print_red,
+    print_blue
 )
 
 ADMIN_USERNAME = "admin"
@@ -13,7 +16,7 @@ ADMIN_PASSWORD = "admin123"
 
 # Member 5
 def view_all_vehicles(vehicles):
-    print("\n--- ALL WEHICLES IN FLEET ---")
+    print_blue("\n--- ALL WEHICLES IN FLEET ---")
     if not vehicles:
         print(" No vehicles in the system.")
         return
@@ -34,7 +37,7 @@ def view_all_vehicles(vehicles):
 
 
 def add_new_vehicle(vehicles):
-    print("\n--- ADD NEW VEHICLES ---")
+    print_blue("\n--- ADD NEW VEHICLES ---")
     print("[1] Add Scooter")
     print("[2] Add Car")
     print("[0] Cancel")
@@ -68,11 +71,11 @@ def add_new_vehicle(vehicles):
         new_v = Car(vehicle_id, model, rate, battery, seats)
 
     vehicles.append(new_v)
-    print(f"  [SUCCESS] {model} (ID: {vehicle_id}) has been added to the fleet!")
+    print_green(f"  [SUCCESS] {model} (ID: {vehicle_id}) has been added to the fleet!")
 
 
 def update_vehicle_rate(vehicles):
-    print("\n--- UPDATE VEHICLE RATE ---")
+    print_blue("\n--- UPDATE VEHICLE RATE ---")
     view_all_vehicles(vehicles)
     if not vehicles:
         return
@@ -83,17 +86,17 @@ def update_vehicle_rate(vehicles):
 
     vehicle = find_vehicle_by_id(vehicles, vehicle_id)
     if vehicle is None:
-        print("  [ERROR] Vehicle not found.")
+        print_red("  [ERROR] Vehicle not found.")
         return
 
     print(f"Current rate for {vehicle.model}: ${vehicle.rate_per_min:.2f}/min")
     new_rate = validate_float("Enter new rate per minute ($0.05 - $10.00) > ", 0.05, 10.0)
     vehicle.rate_per_min = new_rate
-    print(f"  [SUCCESS] Rate updated to ${new_rate:.2f}/min.")
+    print_green(f"  [SUCCESS] Rate updated to ${new_rate:.2f}/min.")
 
 
 def toggle_maintenance_or_delete(vehicles):
-    print("\n--- MAINTENANCE / DELETE VEHICLE ---")
+    print_blue("\n--- MAINTENANCE / DELETE VEHICLE ---")
     view_all_vehicles(vehicles)
     if not vehicles:
         return
@@ -117,18 +120,18 @@ def toggle_maintenance_or_delete(vehicles):
         return
     elif action == 1:
         vehicle.is_available = not vehicle.is_available
-        print(f"  [SUCCESS] Status updated! New status: {vehicle.get_status()}")
+        print_green(f"  [SUCCESS] Status updated! New status: {vehicle.get_status()}")
     elif action == 2:
         confirm = input(f"Are you sure you want to delete {vehicle.model}? (y/n) > ").strip().lower()
         if confirm == "y":
             vehicles.remove(vehicle)
-            print(f"  [SUCCESS] {vehicle.model} has been deleted.")
+            print_green(f"  [SUCCESS] {vehicle.model} has been deleted.")
         else:
             print("  Deletion cancelled.")
 
 
 def recharge_vehicles(vehicles):
-    print("\n--- RECHARGE VEHICLES ---")
+    print_blue("\n--- RECHARGE VEHICLES ---")
     if not vehicles:
         print("  No vehicles to recharge.")
         return
@@ -143,31 +146,31 @@ def recharge_vehicles(vehicles):
     elif choice == 1:
         for v in vehicles:
             v.battery = 100.0
-        print("  [SUCCESS] All vehicles have been recharged to 100%!")
+        print_green("  [SUCCESS] All vehicles have been recharged to 100%!")
     elif choice == 2:
         view_all_vehicles(vehicles)
         vehicle_id = validate_int("Enter Vehicle ID to recharge > ", 1)
         vehicle = find_vehicle_by_id(vehicles, vehicle_id)
         if vehicle is None:
-            print("  [ERROR] Vehicle not found.")
+            print_red("  [ERROR] Vehicle not found.")
             return
         vehicle.battery = 100.0
-        print(f"  [SUCCESS] {vehicle.model} (ID: {vehicle_id}) is now at 100% battery!")
+        print_green(f"  [SUCCESS] {vehicle.model} (ID: {vehicle_id}) is now at 100% battery!")
 
 
 # Member 7
 def admin_login():
-    print("\n--- Admin Login ---")
+    print_blue("\n--- Admin Login ---")
     username = input("Username (or 'b' to back): ")
     if username == "b" or username == "B":
         return False
 
     password = input("Password: ")
     if username == ADMIN_USERNAME and password == ADMIN_PASSWORD:
-        print("  [SUCCESS] Access granted.")
+        print_green("  [SUCCESS] Access granted.")
         return True
     else:
-        print("  [ERROR] Wrong username or password.")
+        print_red("  [ERROR] Wrong username or password.")
         return False
 
 
@@ -191,12 +194,12 @@ def admin_menu(vehicles, users, all_orders):
             if v.can_start_ride():
                 available_count = available_count + 1
 
-        print("\n===============================")
-        print("        ADMIN PANEL        ")
-        print("===========================")
-        print(f"Revenue: ${total_revenue:.2f} | Orders: {len(all_orders)} | Users: {len(users)}")
-        print(f"Fleet: {len(vehicles)} total ({scooters_count} scooters, {cars_count} cars) | Available: {available_count}")
-        print("--------------------------------")
+        print_blue("\n=================================")
+        print_blue("        ADMIN PANEL        ")
+        print_blue("=================================")
+        print_green(f"Revenue: ${total_revenue:.2f} | Orders: {len(all_orders)} | Users: {len(users)}")
+        print_green(f"Fleet: {len(vehicles)} total ({scooters_count} scooters, {cars_count} cars) | Available: {available_count}")
+        print_blue("--------------------------------")
         print("[1] View All Vehicles")
         print("[2] Add New Vehicle")
         print("[3] Update Vehicle Rate")
@@ -205,7 +208,7 @@ def admin_menu(vehicles, users, all_orders):
         print("[6] Manage Users ")
         print("[7] Global Orders Report")
         print("[8] Log Out")
-        print("--------------------------------")
+        print_blue("--------------------------------")
 
         choice = validate_int("Choose option > ", 1, 8 )
 
@@ -226,8 +229,6 @@ def admin_menu(vehicles, users, all_orders):
         elif choice == 8:
             print("Logged out. ")
             break
-                
-
 
 
 def manage_users(users):
@@ -235,12 +236,12 @@ def manage_users(users):
         print("No registered users yet.")
         return
 
-    print("\n--- REGISTERED USERS ---")
+    print_blue("\n--- REGISTERED USERS ---")
     print("Username | Password | Balance | Completed Rides")
     for user in users:
         print(f"{user.username} | {user.password} | ${user.balance:.2f} | {len(user.orders)}")
 
-    action = validate_int("Options: [1] Adjust/Gift User Balance | [2] Reset User Password | [0] Back >", 0 , 2)
+    action = validate_int("Options: [1] Adjust/Gift User Balance | [2] Reset User Password | [0] Back > ", 0 , 2)
     if action == 0:
         return
 
@@ -248,33 +249,33 @@ def manage_users(users):
     target_user = find_user(users, name)
 
     if target_user is None:
-        print("  [!] User not found.")
+        print_red("  [!] User not found.")
         return
     if action == 1:
         delta = validate_float(f"Enter amount to add/deduct for '{target_user.username}' (e.g., 25 or -10 )> ")
         if target_user.balance + delta < 0:
-            print("  [!] Error: Insufficient balance.")
+            print_red("  [!] Error: Insufficient balance.")
             return
 
         old_bal = target_user.balance
         target_user.add_balance(delta)
-        print(f" [SUCCESS] Balance updated : ${old_bal:.2f} -> ${target_user.balance:.2f}")
+        print_green(f" [SUCCESS] Balance updated : ${old_bal:.2f} -> ${target_user.balance:.2f}")
 
     elif action == 2:
         new_pass = input(f"Enter new password for '{target_user.username}'(min 4 characters): ")
         if len(new_pass) < 4:
-            print("  [!] Error: Password too short.")   
+            print_red("  [!] Error: Password too short.")   
             return
 
         target_user.change_password(new_pass)
-        print(f"  [SUCCESS] Password for '{target_user.username}' reset.")
+        print_green(f"  [SUCCESS] Password for '{target_user.username}' reset.")
 
 def show_global_orders_report(all_orders):
     if len(all_orders) == 0:
         print("No rides have been completed yet.")
         return
 
-    print("\n--- GLOBAL ORDERS REPORT ---")
+    print_blue("\n--- GLOBAL ORDERS REPORT ---")
     print("Order ID | User | Date and Time | Type | Model | Time | Cost")
     scooter_rev = 0.0
     scooter_cnt = 0
@@ -296,10 +297,10 @@ def show_global_orders_report(all_orders):
     total_rev = scooter_rev + car_rev
     total_cnt = scooter_cnt + car_cnt
 
-    print("--------------------------------")
+    print_blue("--------------------------------")
     print(f"Scooter Revenue: ${scooter_rev:.2f} {scooter_cnt} rides")
     print(f"Car Revenue: ${car_rev:.2f} {car_cnt} rides")
-    print(f"Total Revenue: ${total_rev:.2f} {total_cnt} rides")
+    print_green(f"Total Revenue: ${total_rev:.2f} {total_cnt} rides")
 # --- Notes / My part summary (Member 7) ---
 # 1. admin_login() - checks admin username and password before opening the panel.
 # 2. admin_menu() - counts total revenue, orders, users and available vehicles in real time,
