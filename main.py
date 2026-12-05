@@ -1,16 +1,16 @@
 from admin_panel import admin_login, admin_menu
-from classes import Car, Scooter, validate_int
+from classes import Car, Scooter, validate_int, print_blue, print_green
 from user_panel import create_account, sign_in, user_menu
-
+import time
 
 # Member 2
 def print_welcome_banner():
-    print("=" * 41)
-    print("   WELCOME TO CITY RIDE SHARING SYSTEM   ")
-    print("=" * 41)
-    print("          Your ride. Your city.          ")
+    print_blue("=" * 41)
+    print_blue("   WELCOME TO CITY RIDE SHARING SYSTEM   ")
+    print_blue("=" * 41)
+    print_blue("          Your ride. Your city.          ")
     print()
-    print("Admin Auth: 'admin' (pass: admin123)")
+    print_green("Admin Auth: 'admin' (pass: admin123)")
 
 
 def print_auth_menu():
@@ -44,7 +44,7 @@ def main():
                 action = user_menu(vehicles, current_user, all_orders)
 
                 if action == "exit":
-                    print("Thank you for using City Ride Sharing!")
+                    print_green("Thank you for using City Ride Sharing!")
                     break
 
         elif choice == 2:
@@ -55,7 +55,7 @@ def main():
                 admin_menu(vehicles, users, all_orders)
 
         elif choice == 0:
-            print("Thank you for using City Ride Sharing!")
+            print_green("Thank you for using City Ride Sharing!")
             break
 
 main()

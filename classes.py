@@ -116,6 +116,14 @@ class User:
     def __str__(self):
         return f"User: {self.username} | Balance: ${self.balance:.2f} | Rides: {len(self.orders)}"
 
+def print_green(text, **kwargs):
+    print(f"\033[32m{text}\033[0m", **kwargs)
+
+def print_red(text, **kwargs):
+    print(f"\033[31m{text}\033[0m", **kwargs)
+
+def print_blue(text, **kwargs):
+    print(f"\033[36m{text}\033[0m", **kwargs)
 
 # Member 2
 def validate_int(message, min_val=None, max_val=None):
@@ -123,14 +131,14 @@ def validate_int(message, min_val=None, max_val=None):
         try:
             value = int(input(message))
         except ValueError:
-            print("That is not a number")
+            print_red("[ERROR] That is not a number")
             continue
 
         if min_val is not None and value < min_val:
-            print(f"  [ERROR] Minimum value is: {min_val}")
+            print_red(f"[ERROR] Minimum value is: {min_val}")
             continue
         elif max_val is not None and value > max_val:
-            print(f"  [ERROR] Maximum value is: {max_val}")
+            print_red(f"[ERROR] Maximum value is: {max_val}")
             continue
 
         return value
@@ -142,14 +150,14 @@ def validate_float(message, min_val=None, max_val=None):
         try:
             value = float(input(message))
         except ValueError:
-            print("That is not a number")
+            print_red("[ERROR] That is not a number")
             continue
 
         if min_val is not None and value < min_val:
-            print(f"  [ERROR] Minimum value is: {min_val}")
+            print_red(f"[ERROR] Minimum value is: {min_val}")
             continue
         elif max_val is not None and value > max_val:
-            print(f"  [ERROR] Maximum value is: {max_val}")
+            print_red(f"[ERROR] Maximum value is: {max_val}")
             continue
 
         return value
