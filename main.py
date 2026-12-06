@@ -3,7 +3,7 @@ from classes import Car, Scooter, validate_int, print_blue, print_green
 from user_panel import create_account, sign_in, user_menu
 import time
 
-# Member 2
+# Member 2 (Abbosov Izzat)
 def print_welcome_banner():
     print_blue("=" * 41)
     print_blue("   WELCOME TO CITY RIDE SHARING SYSTEM   ")
@@ -21,6 +21,10 @@ def print_auth_menu():
 
 
 def main():
+    """
+    Sets up the starting fleet, users, and orders,
+    then runs the main menu loop.
+    """
     users = []
     all_orders = []
     vehicles = [

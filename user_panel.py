@@ -16,8 +16,12 @@ from classes import (
 )
 import time
 
-# Member 3
+# Member 3 (Yusupov Mamur)
 def sign_in(users):
+    """
+    Logs in an existing user with up to 3 password
+    attempts and returns the User object or None.
+    """
     print_blue("\n--- SIGN IN ---")
     name = input("Username (or 'b' to go back): ").strip()
     if name.lower() == "b" or name == "":
@@ -43,6 +47,10 @@ def sign_in(users):
 
 
 def create_account(users):
+    """
+    Registers a new user with a unique username
+    and password, then adds them to the users list.
+    """
     print_blue("\n--- CREATE NEW ACCOUNT ---")
 
     # step 1 - choose username
@@ -77,6 +85,10 @@ def create_account(users):
 
 
 def user_menu(vehicles, current_user, all_orders):
+    """
+    Runs the main menu for a logged-in user
+    until they log out or exit the app.
+    """
     while True:
         print_blue("\n" + "=" * 45)
         print_blue(f"        USER DASHBOARD: {current_user.username}")
@@ -111,6 +123,10 @@ def user_menu(vehicles, current_user, all_orders):
         time.sleep(1)
 
 def change_password(current_user):
+    """
+    Checks the user's current password and updates
+    it after confirming the new one.
+    """
     print_blue("\n--- CHANGE PASSWORD ---")
     old_pass = input("Enter current password (or 'b' to cancel): ")
     if old_pass.lower() == "b":
@@ -136,7 +152,7 @@ def change_password(current_user):
     print_green("  [SUCCESS] Your password has been changed.")
 
 
-# Member 4
+# Member 4 (Toirov Asilbek)
 def top_up_balance(current_user):
     print(f"Your balance: {current_user.balance:.2f}$")
     amount = validate_float("Enter amount to add ($1.00 - $5000.00) > ", 1.0, 5000.0)
@@ -144,9 +160,11 @@ def top_up_balance(current_user):
     print_green(f"  [SUCCESS] You successfully topped up! Your new balance: {current_user.balance:.2f}$")
     
 
-
-
 def show_my_orders(current_user):
+    """
+    Displays a formatted table of the user's completed rides along with
+    totals for ride count, duration, and amount spent.
+    """
     if not current_user.orders:
         print("  You have no completed rides yet.")
         return
@@ -223,7 +241,7 @@ def print_receipt(order, battery_used, remaining_battery, updated_balance):
     print_blue("=" * 50 + "\n")
 
 
-# Member 1
+# Member 1 (Surayegin Aleksandr)
 def rent_scooter(vehicles, current_user, all_orders):
     show_scooters_catalog(vehicles)
     process_rental(vehicles, current_user, all_orders, Scooter)
@@ -235,6 +253,11 @@ def rent_car(vehicles, current_user, all_orders):
 
 
 def process_rental(vehicles: list[Vehicle], current_user: User, all_orders: list, vehicle_class: Scooter | Car):
+    """
+    Handles the complete rental workflow for a Scooter or Car: validates
+    vehicle existence, availability, battery, duration, and user balance,
+    then processes payment, drains battery, records the order, and prints a receipt.
+    """
     vehicle_type = "Scooter" if vehicle_class is Scooter else "Car"
     vehicle_id = validate_int(f"Enter {vehicle_type} ID to rent (or 0 to go back) > ", 0)
     if vehicle_id == 0: return
@@ -295,7 +318,3 @@ def process_rental(vehicles: list[Vehicle], current_user: User, all_orders: list
     current_user.add_order(order)
     all_orders.append(order)
     print_receipt(order, battery_used, vehicle.battery, current_user.balance)
-
-
-
-

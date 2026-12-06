@@ -15,8 +15,12 @@ ADMIN_USERNAME = "admin"
 ADMIN_PASSWORD = "admin123"
 
 
-# Member 5
+# Member 5 (Abidjanov Muhammad Ali)
 def view_all_vehicles(vehicles):
+    """
+    Shows a table of all vehicles in the fleet
+    with their details and current status.
+    """
     print_blue("\n--- ALL WEHICLES IN FLEET ---")
     if not vehicles:
         print(" No vehicles in the system.")
@@ -38,6 +42,10 @@ def view_all_vehicles(vehicles):
 
 
 def add_new_vehicle(vehicles):
+    """
+    Asks for vehicle details and adds a new Scooter
+    or Car to the fleet list.
+    """
     print_blue("\n--- ADD NEW VEHICLES ---")
     print("[1] Add Scooter")
     print("[2] Add Car")
@@ -76,6 +84,10 @@ def add_new_vehicle(vehicles):
 
 
 def update_vehicle_rate(vehicles):
+    """
+    Finds a vehicle by ID and updates its
+    price per minute.
+    """
     print_blue("\n--- UPDATE VEHICLE RATE ---")
     view_all_vehicles(vehicles)
     if not vehicles:
@@ -97,6 +109,10 @@ def update_vehicle_rate(vehicles):
 
 
 def toggle_maintenance_or_delete(vehicles):
+    """
+    Lets the admin switch a vehicle's maintenance status
+    or delete it from the fleet.
+    """
     print_blue("\n--- MAINTENANCE / DELETE VEHICLE ---")
     view_all_vehicles(vehicles)
     if not vehicles:
@@ -132,6 +148,10 @@ def toggle_maintenance_or_delete(vehicles):
 
 
 def recharge_vehicles(vehicles):
+    """
+    Recharges all vehicles or a single selected
+    vehicle back to 100% battery.
+    """
     print_blue("\n--- RECHARGE VEHICLES ---")
     if not vehicles:
         print("  No vehicles to recharge.")
@@ -159,8 +179,12 @@ def recharge_vehicles(vehicles):
         print_green(f"  [SUCCESS] {vehicle.model} (ID: {vehicle_id}) is now at 100% battery!")
 
 
-# Member 7
+# Member 7 (Radjabov Mirfayzbek)
 def admin_login():
+    """
+    Checks admin username and password
+    before opening the admin panel.
+    """
     print_blue("\n--- Admin Login ---")
     username = input("Username (or 'b' to back): ")
     if username == "b" or username == "B":
@@ -177,6 +201,10 @@ def admin_login():
 
 
 def admin_menu(vehicles, users, all_orders):
+    """
+    Calculates live stats (revenue, orders, fleet)
+    and runs the main admin menu loop.
+    """
     while True:
         total_revenue = 0.0
         for order in all_orders:
@@ -234,6 +262,10 @@ def admin_menu(vehicles, users, all_orders):
 
 
 def manage_users(users):
+    """
+    Lists all users and lets the admin change
+    their balance or reset their password.
+    """
     if len(users) == 0:
         print("No registered users yet.")
         return
@@ -273,6 +305,10 @@ def manage_users(users):
         print_green(f"  [SUCCESS] Password for '{target_user.username}' reset.")
 
 def show_global_orders_report(all_orders):
+    """
+    Prints all completed rides and shows revenue
+    for scooters, cars, and the total.
+    """
     if len(all_orders) == 0:
         print("No rides have been completed yet.")
         return
@@ -303,11 +339,3 @@ def show_global_orders_report(all_orders):
     print(f"Scooter Revenue: ${scooter_rev:.2f} {scooter_cnt} rides")
     print(f"Car Revenue: ${car_rev:.2f} {car_cnt} rides")
     print_green(f"Total Revenue: ${total_rev:.2f} {total_cnt} rides")
-# --- Notes / My part summary (Member 7) ---
-# 1. admin_login() - checks admin username and password before opening the panel.
-# 2. admin_menu() - counts total revenue, orders, users and available vehicles in real time,
-#    then runs the main admin loop for options 1 to 8.
-# 3. manage_users() - prints all registered users and lets admin add/deduct balance
-#    (without going below 0) or reset a user password.
-# 4. show_global_orders_report() - prints all completed rides and calculates separate
-#    revenue for scooters, cars, and the total sum.

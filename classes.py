@@ -1,5 +1,9 @@
-# Member 1
+# Member 1 (Surayegin Aleksandr)
 class Vehicle:
+    """
+    Base class for all vehicles in the fleet.
+    Handles battery, status, and basic ride pricing.
+    """
     MIN_BATTERY_FOR_RIDE = 15.0
     DRAIN_PER_MIN = 1.0
 
@@ -24,6 +28,10 @@ class Vehicle:
         return int(self.battery // self.DRAIN_PER_MIN)
 
     def consume_battery(self, minutes):
+        """
+        Drains battery based on ride time (minimum 0%)
+        and returns the amount used.
+        """
         used = round(minutes * self.DRAIN_PER_MIN, 1)
         self.battery = max(0, round(self.battery - used, 1))
         return used
@@ -39,6 +47,10 @@ class Vehicle:
 
 
 class Scooter(Vehicle):
+    """
+    Scooter class with an unlock fee,
+    max speed, and its own battery drain rate.
+    """
     UNLOCK_FEE = 1.00
     DRAIN_PER_MIN = 0.3
 
@@ -59,6 +71,10 @@ class Scooter(Vehicle):
 
 
 class Car(Vehicle):
+    """
+    Car class with an insurance fee, seat count,
+    and a 15% discount on rides of 30+ minutes.
+    """
     INSURANCE_FEE = 2.00
     DISCOUNT_MINUTES = 30
     DISCOUNT_MULTIPLIER = 0.85
@@ -71,6 +87,10 @@ class Car(Vehicle):
         self.seats = seats
 
     def calculate_cost(self, minutes):
+        """
+        Calculates ride cost with the insurance fee
+        and applies a 15% discount for 30+ minute rides.
+        """
         cost = self.INSURANCE_FEE + (minutes * self.rate_per_min)
         if minutes >= self.DISCOUNT_MINUTES:
             cost = cost * self.DISCOUNT_MULTIPLIER
@@ -90,6 +110,10 @@ class Car(Vehicle):
 
 
 class User:
+    """
+    Stores user account details, balance
+    (with welcome bonus), and ride history.
+    """
     WELCOME_BONUS = 5.00
 
     def __init__(self, username, password, balance=WELCOME_BONUS):
@@ -125,8 +149,12 @@ def print_red(text, **kwargs):
 def print_blue(text, **kwargs):
     print(f"\033[36m{text}\033[0m", **kwargs)
 
-# Member 2
+# Member 2 (Abbosov Izzat)
 def validate_int(message, min_val=None, max_val=None):
+    """
+    Asks the user for an integer until a valid
+    number within the allowed range is entered.
+    """
     while True:
         try:
             value = int(input(message))
@@ -146,6 +174,10 @@ def validate_int(message, min_val=None, max_val=None):
 
 
 def validate_float(message, min_val=None, max_val=None):
+    """
+    Asks the user for a decimal number until a valid
+    value within the allowed range is entered.
+    """
     while True:
         try:
             value = float(input(message))
@@ -171,6 +203,10 @@ def find_vehicle_by_id(vehicles, vehicle_id):
 
 
 def find_user(users, username_input):
+    """
+    Searches for a user by username (case-insensitive)
+    and returns the User object or None.
+    """
     for user in users:
         if user.username.lower() == username_input.lower():
             return user
