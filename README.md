@@ -91,7 +91,7 @@ These credentials are intended for educational demonstration only.
 | --- | --- | --- |
 | Fixed fee | $1.00 unlock fee | $2.00 insurance fee |
 | Rental rate | Per minute | Per minute |
-| Battery consumption | 1.5% per minute | 0.8% per minute |
+| Battery consumption | 0.3% per minute | 0.1% per minute |
 | Minimum starting battery | 15% | 15% |
 | Long-ride discount | None | 15% for 30+ minutes |
 
