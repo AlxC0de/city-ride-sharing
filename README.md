@@ -40,13 +40,25 @@ The application demonstrates fundamental Python programming and Object-Oriented 
 
 | File | Description |
 | --- | --- |
-| `main.py` | Application entry point and main menu |
-| `classes.py` | OOP classes, input validation, and helper functions |
-| `user_panel.py` | User accounts, vehicle rentals, balance, and order history |
-| `admin_panel.py` | Administrator panel and fleet management |
+| `src/main.py` | Application entry point and main menu |
+| `src/classes.py` | OOP classes, input validation, and helper functions |
+| `src/user_panel.py` | User accounts, vehicle rentals, balance, and order history |
+| `src/admin_panel.py` | Administrator panel and fleet management |
 | `README.md` | Project documentation |
 | `.gitignore` | Excludes unnecessary local files from Git |
 | `LICENSE` | Project license |
+
+## Team Members
+
+| Member | Full Name | Student ID | Contribution |
+| --- | --- | --- | --- |
+| Member 1 | Surayegin Aleksandr | B0610017 | Team leadership, OOP classes, rental logic and colored output |
+| Member 2 | Abbosov Izzat | B0610012 | Main menu, input validation, and helper functions |
+| Member 3 | Yusupov Mamur | B0610009 | User authentication and account management |
+| Member 4 | Toirov Asilbek | B0610020 | Balance management, catalogs, order history, and receipts |
+| Member 5 | Abidjanov Muhammad Ali | B0610059 | Vehicle fleet management |
+| Member 6 | O'lmasov Mirjalol | B0610050 | README documentation, .gitignore, and presentation |
+| Member 7 | Radjabov Mirfayzbek | B0610066 | Administrator authentication, user management, and reports |
 
 ## Requirements
 
@@ -71,7 +83,7 @@ cd city-ride-sharing
 ### 3. Run the application
 
 ```bash
-python main.py
+python src/main.py
 ```
 
 ### Administrator Access
@@ -253,36 +265,6 @@ The `.gitignore` file prevents unnecessary local files from being included in th
 - `.vscode/` — Local Visual Studio Code settings
 - `.idea/` — Local JetBrains IDE settings
 
-## Development Status
-
-The core user and administrator features are implemented in the current version. The application supports the complete simulated rental workflow, from account creation to order reporting.
-
-The project is intended for educational demonstration, not production use. Data is stored only for the current session, passwords are stored in plain text, and administrator credentials are fixed demonstration values. Further validation and automated testing are recommended.
-
-The application is an educational simulation and does not use a database, real payment processing, or production-level authentication.
-
-## Future Improvements
-
-Possible future improvements include:
-
-- Database integration for permanent data storage
-- Secure password hashing
-- Graphical User Interface (GUI)
-- Improved authentication and security
-- Automated testing and stronger numeric input validation
-- Enhanced financial reports
-
-## Team Members
-
-| Member | Full Name | Student ID | Contribution |
-| --- | --- | --- | --- |
-| Member 1 | Surayegin Aleksandr | B0610017 | Team leadership, OOP classes, and rental logic |
-| Member 2 | Abbosov Izzat | B0610012 | Main menu, input validation, and helper functions |
-| Member 3 | Yusupov Mamur | B0610009 | User authentication and account management |
-| Member 4 | Toirov Asilbek | B0610020 | Balance management, catalogs, order history, and receipts |
-| Member 5 | Abidjanov Muhammad Ali | B0610059 | Vehicle fleet management |
-| Member 6 | O'lmasov Mirjalol | B0610050 | README documentation, .gitignore, and presentation |
-| Member 7 | Radjabov Mirfayzbek | B0610066 | Administrator authentication, user management, and reports |
 
 ## License
 
